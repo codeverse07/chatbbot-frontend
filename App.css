@@ -1,0 +1,135 @@
+:root {
+  --brand: #6c63ff;
+  --bg: #f2f4ff;
+  --text: #111;
+  --glass: rgba(255,255,255,0.6);
+}
+
+[data-theme="dark"] {
+  --bg: #0b0f1a;
+  --text: #fff;
+  --glass: rgba(20,20,40,0.6);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui;
+  transition: background 0.4s, color 0.4s;
+}
+
+.chat-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+.chat-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--brand);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(108,99,255,0.7);
+  transition: transform 0.3s;
+}
+
+.chat-icon:hover {
+  transform: scale(1.1);
+}
+
+.chatbox {
+  width: 320px;
+  height: 420px;
+  margin-bottom: 10px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.chat-header {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.chat-header button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.msg {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  animation: pop 0.3s ease;
+}
+
+.user {
+  background: var(--brand);
+  color: white;
+  margin-left: auto;
+}
+
+.bot {
+  background: rgba(255,255,255,0.8);
+  color: black;
+}
+
+[data-theme="dark"] .bot {
+  background: rgba(0,0,0,0.6);
+  color: white;
+}
+
+.typing {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  gap: 6px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+}
+
+.chat-input button {
+  background: var(--brand);
+  border: none;
+  color: white;
+  padding: 0 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
